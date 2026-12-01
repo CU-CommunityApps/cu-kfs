@@ -301,6 +301,18 @@
 
     <alias name="cemiWorkdayPaymentTerms" alias="Supplier_KfsPaymentTerms-TranslateWorkdayPaymentTerms"/>
 
+    <bean id="cemiWorkdaySupplierClassifications" parent="cemiWorkdaySupplierClassifications-parentBean"/>
+    <bean id="cemiWorkdaySupplierClassifications-parentBean"
+          abstract="true"
+          parent="cemiCsvBatchInputFileType"
+          p:directoryPath="${staging.directory}/cemi/translatetable/supplier"
+          p:legacyDataDestinationTableName="CU_CEMI_TRANS_KFS_WRKDY_SUPP_CLASS_T"
+          p:legacyDataDestinationTableColumnsEnum="edu.cornell.kfs.cemi.vnd.batch.translatetable.KfsToWorkdaySupplierClassificationsCsvTableColumns"
+          p:hasHeaderRow="true"
+          p:lastUpdateTimestampInTable="true"/>
+
+    <alias name="cemiWorkdaySupplierClassifications" alias="Supplier_KfsSupplierDiversities-TranslateWorkdaySupplierClassifications"/>
+
     <bean id="cemiOutputDefinitionFileType" parent="cemiOutputDefinitionFileType-parentBean"/>
     <bean id="cemiOutputDefinitionFileType-parentBean"
           abstract="true"

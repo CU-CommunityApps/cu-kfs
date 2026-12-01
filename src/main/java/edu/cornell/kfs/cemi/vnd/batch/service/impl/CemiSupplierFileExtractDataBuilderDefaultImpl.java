@@ -34,7 +34,6 @@ import edu.cornell.kfs.cemi.sys.batch.service.impl.CemiOrmDataBuilderBase;
 import edu.cornell.kfs.cemi.sys.util.CemiUtils;
 import edu.cornell.kfs.cemi.vnd.CemiSupplierConstants;
 import edu.cornell.kfs.cemi.vnd.CemiSupplierConstants.SupplierExtractSheets;
-import edu.cornell.kfs.cemi.vnd.batch.CemiSupplierClassification;
 import edu.cornell.kfs.cemi.vnd.batch.businessobject.CemiSupplierBankAccountBo;
 import edu.cornell.kfs.cemi.vnd.batch.businessobject.CemiSupplierClassificationMappingBo;
 import edu.cornell.kfs.cemi.vnd.batch.businessobject.CemiSupplierEmailBo;
@@ -98,7 +97,7 @@ public class CemiSupplierFileExtractDataBuilderDefaultImpl extends CemiOrmDataBu
         this.emptyEmailBo = CemiSupplierEmailBoFactory.createEmailBoFrom(
                 List.of(), CemiBaseConstants.EMPTY_STRING, false, 0);
         this.paymentTermsMappings = cemiSupplierDao.getPaymentTermsMappings();
-        this.supplierClassificationMappings = CemiSupplierClassification.getClassificationMappingsList();
+        this.supplierClassificationMappings = cemiSupplierDao.getSupplierClassificationMappings();
     }
 
     @Override
