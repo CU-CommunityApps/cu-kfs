@@ -12,12 +12,12 @@ public class CemiAwardBudgetExtractDaoJdbcImpl extends CuSqlQueryPlatformAwareDa
 
     @Override
     public void clearExistingListOfExtractableProposalNumbers() {
-//TODO FIXME truncate of the in-scope keys table will be added in the data scope iteration of this extract.
+        //TODO FIXME truncate of the in-scope keys table will be added in the data scope iteration of this extract.
     }
 
     @Override
     public void queryAndStoreAwardProposalNumbersForAwardBudgetExtract() {
-//TODO FIXME capture of in-scope Award keys from the Award extract data will be added in the data scope iteration of this extract.
+        //TODO FIXME capture of in-scope Award keys from the Award extract data will be added in the data scope iteration of this extract.
     }
 
 }

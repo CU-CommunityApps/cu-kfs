@@ -15,7 +15,7 @@ public class CemiAwardBudgetExtractOrmDaoOjbImpl extends CemiOrmDaoOjbImplBase i
 
     @Override
     public Stream<Award> getAwardsForCemiAwardBudgetExtractAsCloseableStream() {
-//TODO FIXME scope restriction to in-scope Awards will be added in the data scope iteration of this extract.
+        //TODO FIXME scope restriction to in-scope Awards will be added in the data scope iteration of this extract.
 //        final Criteria criteria = new Criteria();
 //
 //        final QueryByCriteria query = new QueryByCriteria(Award.class, criteria);
