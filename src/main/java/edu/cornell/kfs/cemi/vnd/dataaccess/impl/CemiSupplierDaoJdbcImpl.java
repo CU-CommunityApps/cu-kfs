@@ -5,7 +5,12 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -15,7 +20,9 @@ import org.apache.logging.log4j.Logger;
 import org.kuali.kfs.core.api.datetime.DateTimeService;
 
 import edu.cornell.kfs.cemi.vnd.CemiSupplierConstants.CemiQuerySettingsIds;
+import edu.cornell.kfs.cemi.vnd.batch.businessobject.CemiSupplierClassificationMappingBo;
 import edu.cornell.kfs.cemi.vnd.batch.translatetable.KfsToWorkdayPaymentTermsCsvTableColumns;
+import edu.cornell.kfs.cemi.vnd.batch.translatetable.KfsToWorkdaySupplierClassificationsCsvTableColumns;
 import edu.cornell.kfs.cemi.vnd.dataaccess.CemiSupplierDao;
 import edu.cornell.kfs.sys.CUKFSConstants;
 import edu.cornell.kfs.sys.util.CuSqlChunk;
@@ -123,6 +130,49 @@ public class CemiSupplierDaoJdbcImpl extends CuSqlQueryPlatformAwareDaoBaseJdbc 
             }
             return mappingEntries.build().collect(Collectors.toUnmodifiableMap(Pair::getLeft, Pair::getRight));
         });
+    }
+
+    /*
+     * The downstream logic expects multi-diversity-code classifications to be listed first,
+     * so this method sorts the mappings by descending diversity code count.
+     */
+    @Override
+    public List<CemiSupplierClassificationMappingBo> getSupplierClassificationMappings() {
+        final CuSqlQuery query = new CuSqlChunk()
+                .append("SELECT VNDR_SUPP_DVRST_CD, WRKDY_SUPP_CLASS_REF_ID ")
+                .append("FROM CEMI.CU_CEMI_TRANS_KFS_WRKDY_SUPP_CLASS_T")
+                .toQuery();
+
+        final Map<String, Set<String>> diversityCodesByClassification = queryForResults(query, resultSet -> {
+            final Map<String, Set<String>> mappings = new HashMap<>();
+            while (resultSet.next()) {
+                final String diversityCode = resultSet.getString(
+                        KfsToWorkdaySupplierClassificationsCsvTableColumns.VNDR_SUPP_DVRST_CD.name());
+                final String workdayClassification = resultSet.getString(
+                        KfsToWorkdaySupplierClassificationsCsvTableColumns.WRKDY_SUPP_CLASS_REF_ID.name());
+                mappings.computeIfAbsent(workdayClassification, key -> new HashSet<>()).add(diversityCode);
+            }
+            return mappings;
+        });
+
+        final Comparator<CemiSupplierClassificationMappingBo> ascendingDiversityCountComparator =
+                Comparator.comparing(mapping -> mapping.getKfsSupplierDiversityCodes().size());
+        final Comparator<CemiSupplierClassificationMappingBo> descendingDiversityCountComparator =
+                ascendingDiversityCountComparator.reversed()
+                        .thenComparing(CemiSupplierClassificationMappingBo::getWorkdayRefId);
+
+        return diversityCodesByClassification.entrySet().stream()
+                .map(entry -> createClassificationMappingBo(entry.getKey(), entry.getValue()))
+                .sorted(descendingDiversityCountComparator)
+                .collect(Collectors.toUnmodifiableList());
+    }
+
+    private CemiSupplierClassificationMappingBo createClassificationMappingBo(final String workdayRefId,
+            final Set<String> kfsSupplierDiversityCodes) {
+        final CemiSupplierClassificationMappingBo mappingBo = new CemiSupplierClassificationMappingBo();
+        mappingBo.setWorkdayRefId(workdayRefId);
+        mappingBo.setKfsSupplierDiversityCodes(kfsSupplierDiversityCodes);
+        return mappingBo;
     }
 
     // TODO: Potentially look into renaming the source table, now that the Supplier extract is using it.
