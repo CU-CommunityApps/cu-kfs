@@ -155,9 +155,10 @@ public class CemiSupplierDaoJdbcImpl extends CuSqlQueryPlatformAwareDaoBaseJdbc 
             return mappings;
         });
 
+        final Comparator<CemiSupplierClassificationMappingBo> ascendingDiversityCountComparator =
+                Comparator.comparing(mapping -> mapping.getKfsSupplierDiversityCodes().size());
         final Comparator<CemiSupplierClassificationMappingBo> descendingDiversityCountComparator =
-                Comparator.comparing((CemiSupplierClassificationMappingBo mapping) ->
-                        mapping.getKfsSupplierDiversityCodes().size()).reversed()
+                ascendingDiversityCountComparator.reversed()
                         .thenComparing(CemiSupplierClassificationMappingBo::getWorkdayRefId);
 
         return diversityCodesByClassification.entrySet().stream()
