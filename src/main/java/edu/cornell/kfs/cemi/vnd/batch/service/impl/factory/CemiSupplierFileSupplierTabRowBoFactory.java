@@ -135,7 +135,7 @@ public class CemiSupplierFileSupplierTabRowBoFactory {
         supplierRowBo.setSupplierGroup2(CemiBaseConstants.EMPTY_STRING);
         supplierRowBo.setSupplierGroup3(CemiBaseConstants.EMPTY_STRING);
         supplierRowBo.setSupplierGroup4(CemiBaseConstants.EMPTY_STRING);
-        supplierRowBo.setTaxDocumentDate(CemiBaseConstants.EMPTY_STRING);
+        supplierRowBo.setTaxDocumentDate(determineTaxDocumentDate());
         supplierRowBo.setCertificateOfInsuranceDate(CemiBaseConstants.EMPTY_STRING);
         supplierRowBo.setPurchaseOrderIssueOption(purchaseOrderIssueOption);
         supplierRowBo.setEmailAddressPurchaseOrder(
@@ -193,7 +193,7 @@ public class CemiSupplierFileSupplierTabRowBoFactory {
         supplierRowBo.setAlternateNameUsageBusinessEntity1(alias1.getAliasUsage());
         supplierRowBo.setAlternateNameBusinessEntity2(alias2.getAliasName());
         supplierRowBo.setAlternateNameUsageBusinessEntity2(alias2.getAliasUsage());
-        supplierRowBo.setWebAddress(CemiBaseConstants.EMPTY_STRING);
+        supplierRowBo.setWebAddress(vendorDetail.getVendorUrlAddress());
         supplierRowBo.setWebAddressId(CemiBaseConstants.EMPTY_STRING);
 
         return supplierRowBo;
@@ -216,13 +216,23 @@ public class CemiSupplierFileSupplierTabRowBoFactory {
     }
 
     private String determineTaxAuthorityFormType() {
-        if (StringUtils.isNotBlank(vendorDetail.getVendorHeader().getVendorW8TypeCode())) {
+        if (Boolean.TRUE.equals(vendorDetail.getVendorHeader().getVendorW8BenReceivedIndicator())) {
             return TaxAuthorityFormTypes.FORM_1042S;
         } else if (StringUtils.equals(vendorDetail.getVendorHeader().getVendorOwnershipCode(),
                 VendorOwnershipCodes.INDIVIDUAL_OR_SOLE_PROPRIETOR_OR_SMLLC)) {
             return TaxAuthorityFormTypes.FORM_1099_MISC;
         } else {
             return KFSConstants.EMPTY_STRING;
+        }
+    }
+
+    private String determineTaxDocumentDate() {
+        if (Boolean.TRUE.equals(vendorDetail.getVendorHeader().getVendorW8BenReceivedIndicator())) {
+            return CemiVendorUtils.formatDate(vendorDetail.getVendorHeader().getVendorW8SignedDate());
+        } else if (Boolean.TRUE.equals(vendorDetail.getVendorHeader().getVendorW9ReceivedIndicator())) {
+            return CemiVendorUtils.formatDate(vendorDetail.getVendorHeader().getVendorW9SignedDate());
+        } else {
+            return CemiVendorUtils.formatDate(null);
         }
     }
 
