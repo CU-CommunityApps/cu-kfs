@@ -2,10 +2,11 @@ package edu.cornell.kfs.cemi.module.cg.batch.service;
 
 import java.util.Iterator;
 
-import org.kuali.kfs.module.cg.businessobject.Award;
+import edu.cornell.kfs.cemi.module.cg.batch.businessobject.CemiAwardBudgetExtractAwardDataBo;
 
 public interface CemiAwardBudgetFileExtractDataBuilder {
 
-    void writeAwardBudgetFileBudgetTemplateTabExtractDataToIntermediateStorage(final Iterator<Award> awards);
+    void writeAwardBudgetFileBudgetTemplateTabExtractDataToIntermediateStorage(
+            final Iterator<CemiAwardBudgetExtractAwardDataBo> awardExtractDataRows);
 
 }

@@ -2,10 +2,10 @@ package edu.cornell.kfs.cemi.module.cg.dataaccess;
 
 import java.util.stream.Stream;
 
-import org.kuali.kfs.module.cg.businessobject.Award;
+import edu.cornell.kfs.cemi.module.cg.batch.businessobject.CemiAwardBudgetExtractAwardDataBo;
 
 public interface CemiAwardBudgetExtractOrmDao {
 
-    Stream<Award> getAwardsForCemiAwardBudgetExtractAsCloseableStream();
+    Stream<CemiAwardBudgetExtractAwardDataBo> getAwardExtractDataForCemiAwardBudgetExtractAsCloseableStream();
 
 }
