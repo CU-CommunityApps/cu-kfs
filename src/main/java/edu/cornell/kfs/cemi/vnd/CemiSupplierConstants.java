@@ -67,16 +67,32 @@ public final class CemiSupplierConstants {
     public static final String ALTERNATE_NAME_USAGE_DEFAULT_VALUE = "Reference";
     public static final String COUNTRY_CODE_UNITED_STATES = KFSConstants.COUNTRY_CODE_UNITED_STATES;
 
+    public static final class UsageIds {
+        public static final String BILLING = "BILLING";
+        public static final String PROCUREMENT = "PROCUREMENT";
+        public static final String REMIT = "REMIT";
+        public static final String SHIPPING = "SHIPPING";
+        public static final String TAX_REPORTING = "TAX_REPORTING";
+    }
+
+    public static final class TenantedUsageIds {
+        public static final String BILLING = "Billing";
+        public static final String PROCUREMENT = "Procurement";
+        public static final String REMIT_TO = "Remit_To";
+        public static final String SHIPPING = "Shipping";
+        public static final String TAX_REPORTING = "Tax_Reporting";
+    }
+
     public static final Map<String, List<String>> ADDRESS_USES = Map.ofEntries(
-            Map.entry(AddressTypes.PURCHASE_ORDER, List.of("PROCUREMENT", "SHIPPING")),
-            Map.entry(AddressTypes.REMIT, List.of("REMIT")),
-            Map.entry(CUAddressTypes.TAX, List.of("TAX_REPORTING"))
+            Map.entry(AddressTypes.PURCHASE_ORDER, List.of(UsageIds.PROCUREMENT, UsageIds.SHIPPING)),
+            Map.entry(AddressTypes.REMIT, List.of(UsageIds.REMIT)),
+            Map.entry(CUAddressTypes.TAX, List.of(UsageIds.TAX_REPORTING))
     );
 
     public static final Map<String, List<String>> ADDRESS_TENANTED_USES = Map.ofEntries(
-            Map.entry(AddressTypes.PURCHASE_ORDER, List.of("Procurement", "Shipping")),
-            Map.entry(AddressTypes.REMIT, List.of("Remit_To")),
-            Map.entry(CUAddressTypes.TAX, List.of("Tax_Reporting"))
+            Map.entry(AddressTypes.PURCHASE_ORDER, List.of(TenantedUsageIds.PROCUREMENT, TenantedUsageIds.SHIPPING)),
+            Map.entry(AddressTypes.REMIT, List.of(TenantedUsageIds.REMIT_TO)),
+            Map.entry(CUAddressTypes.TAX, List.of(TenantedUsageIds.TAX_REPORTING))
     );
 
     public static final Set<String> EMAIL_EXCLUDED_ADDRESS_TYPES = Set.of(
@@ -148,37 +164,39 @@ public final class CemiSupplierConstants {
     }
     
     public static final Map<String, List<String>> PHONE_USES = Map.ofEntries(
-            Map.entry(AllDefinedPhoneTypes.ACCOUNTS_RECEIVABLE_PHONE, List.of("REMIT")),
-            Map.entry(AllDefinedPhoneTypes.CUSTOMER_SERVICE, List.of("REMIT")),
-            Map.entry(AllDefinedPhoneTypes.E_INVOICING, List.of("REMIT")),
-            Map.entry(AllDefinedPhoneTypes.FAX, List.of("REMIT")),
-            Map.entry(AllDefinedPhoneTypes.INSURANCE, List.of("BILLING", "SHIPPING")),
-            Map.entry(AllDefinedPhoneTypes.MOBILE, List.of("BILLING", "SHIPPING")),
-            Map.entry(AllDefinedPhoneTypes.MAIN_PHONE_NUMBER, List.of("PROCUREMENT", "REMIT")),
-            Map.entry(AllDefinedPhoneTypes.PURCHASE_ORDER, List.of("PROCUREMENT")),
-            Map.entry(AllDefinedPhoneTypes.PARTS, List.of("SHIPPING")),
-            Map.entry(AllDefinedPhoneTypes.SALES, List.of("BILLING")),
-            Map.entry(AllDefinedPhoneTypes.SERVICE_MAINTENANCE, List.of("PROCUREMENT", "REMIT")),
-            Map.entry(AllDefinedPhoneTypes.TOLL_FREE, List.of("PROCUREMENT", "REMIT")),
-            Map.entry(AllDefinedPhoneTypes.TECHNICAL_SUPPORT, List.of("PROCUREMENT", "REMIT")),
-            Map.entry(AllDefinedPhoneTypes.VENDOR_INFORMATION, List.of("PROCUREMENT", "REMIT", "SHIPPING", "BILLING"))
+            Map.entry(AllDefinedPhoneTypes.ACCOUNTS_RECEIVABLE_PHONE, List.of(UsageIds.REMIT)),
+            Map.entry(AllDefinedPhoneTypes.CUSTOMER_SERVICE, List.of(UsageIds.REMIT)),
+            Map.entry(AllDefinedPhoneTypes.E_INVOICING, List.of(UsageIds.REMIT)),
+            Map.entry(AllDefinedPhoneTypes.FAX, List.of(UsageIds.REMIT)),
+            Map.entry(AllDefinedPhoneTypes.INSURANCE, List.of(UsageIds.BILLING, UsageIds.SHIPPING)),
+            Map.entry(AllDefinedPhoneTypes.MOBILE, List.of(UsageIds.BILLING, UsageIds.SHIPPING)),
+            Map.entry(AllDefinedPhoneTypes.MAIN_PHONE_NUMBER, List.of(UsageIds.PROCUREMENT, UsageIds.REMIT)),
+            Map.entry(AllDefinedPhoneTypes.PURCHASE_ORDER, List.of(UsageIds.PROCUREMENT)),
+            Map.entry(AllDefinedPhoneTypes.PARTS, List.of(UsageIds.SHIPPING)),
+            Map.entry(AllDefinedPhoneTypes.SALES, List.of(UsageIds.BILLING)),
+            Map.entry(AllDefinedPhoneTypes.SERVICE_MAINTENANCE, List.of(UsageIds.PROCUREMENT, UsageIds.REMIT)),
+            Map.entry(AllDefinedPhoneTypes.TOLL_FREE, List.of(UsageIds.PROCUREMENT, UsageIds.REMIT)),
+            Map.entry(AllDefinedPhoneTypes.TECHNICAL_SUPPORT, List.of(UsageIds.PROCUREMENT, UsageIds.REMIT)),
+            Map.entry(AllDefinedPhoneTypes.VENDOR_INFORMATION, List.of(
+                    UsageIds.PROCUREMENT, UsageIds.REMIT, UsageIds.SHIPPING, UsageIds.BILLING))
     );
     
     public static final Map<String, List<String>> PHONE_TENANTED_USES = Map.ofEntries(
-            Map.entry(AllDefinedPhoneTypes.ACCOUNTS_RECEIVABLE_PHONE, List.of("Remit_To")),
-            Map.entry(AllDefinedPhoneTypes.CUSTOMER_SERVICE, List.of("Remit_To")),
-            Map.entry(AllDefinedPhoneTypes.E_INVOICING, List.of("Remit_To")),
-            Map.entry(AllDefinedPhoneTypes.FAX, List.of("Remit_To")),
-            Map.entry(AllDefinedPhoneTypes.INSURANCE, List.of("Billing", "Shipping")),
-            Map.entry(AllDefinedPhoneTypes.MOBILE, List.of("Billing", "Shipping")),
-            Map.entry(AllDefinedPhoneTypes.MAIN_PHONE_NUMBER, List.of("Procurement", "Remit_To")),
-            Map.entry(AllDefinedPhoneTypes.PURCHASE_ORDER, List.of("Procurement")),
-            Map.entry(AllDefinedPhoneTypes.PARTS, List.of("Shipping")),
-            Map.entry(AllDefinedPhoneTypes.SALES, List.of("Billing")),
-            Map.entry(AllDefinedPhoneTypes.SERVICE_MAINTENANCE, List.of("Procurement", "Remit_To")),
-            Map.entry(AllDefinedPhoneTypes.TOLL_FREE, List.of("Procurement", "Remit_To")),
-            Map.entry(AllDefinedPhoneTypes.TECHNICAL_SUPPORT, List.of("Procurement", "Remit_To")),
-            Map.entry(AllDefinedPhoneTypes.VENDOR_INFORMATION, List.of("Procurement", "Remit_To", "Shipping", "Billing"))
+            Map.entry(AllDefinedPhoneTypes.ACCOUNTS_RECEIVABLE_PHONE, List.of(TenantedUsageIds.REMIT_TO)),
+            Map.entry(AllDefinedPhoneTypes.CUSTOMER_SERVICE, List.of(TenantedUsageIds.REMIT_TO)),
+            Map.entry(AllDefinedPhoneTypes.E_INVOICING, List.of(TenantedUsageIds.REMIT_TO)),
+            Map.entry(AllDefinedPhoneTypes.FAX, List.of(TenantedUsageIds.REMIT_TO)),
+            Map.entry(AllDefinedPhoneTypes.INSURANCE, List.of(TenantedUsageIds.BILLING, TenantedUsageIds.SHIPPING)),
+            Map.entry(AllDefinedPhoneTypes.MOBILE, List.of(TenantedUsageIds.BILLING, TenantedUsageIds.SHIPPING)),
+            Map.entry(AllDefinedPhoneTypes.MAIN_PHONE_NUMBER, List.of(TenantedUsageIds.PROCUREMENT, TenantedUsageIds.REMIT_TO)),
+            Map.entry(AllDefinedPhoneTypes.PURCHASE_ORDER, List.of(TenantedUsageIds.PROCUREMENT)),
+            Map.entry(AllDefinedPhoneTypes.PARTS, List.of(TenantedUsageIds.SHIPPING)),
+            Map.entry(AllDefinedPhoneTypes.SALES, List.of(TenantedUsageIds.BILLING)),
+            Map.entry(AllDefinedPhoneTypes.SERVICE_MAINTENANCE, List.of(TenantedUsageIds.PROCUREMENT, TenantedUsageIds.REMIT_TO)),
+            Map.entry(AllDefinedPhoneTypes.TOLL_FREE, List.of(TenantedUsageIds.PROCUREMENT, TenantedUsageIds.REMIT_TO)),
+            Map.entry(AllDefinedPhoneTypes.TECHNICAL_SUPPORT, List.of(TenantedUsageIds.PROCUREMENT, TenantedUsageIds.REMIT_TO)),
+            Map.entry(AllDefinedPhoneTypes.VENDOR_INFORMATION, List.of(
+                    TenantedUsageIds.PROCUREMENT, TenantedUsageIds.REMIT_TO, TenantedUsageIds.SHIPPING, TenantedUsageIds.BILLING))
     );
 
 }
