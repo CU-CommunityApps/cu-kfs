@@ -5,8 +5,8 @@ import java.util.Iterator;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.kuali.kfs.krad.service.BusinessObjectService;
-import org.kuali.kfs.module.cg.businessobject.Award;
 
+import edu.cornell.kfs.cemi.module.cg.batch.businessobject.CemiAwardBudgetExtractAwardDataBo;
 import edu.cornell.kfs.cemi.module.cg.batch.businessobject.CemiAwardBudgetFileBudgetTemplateTabRowBo;
 import edu.cornell.kfs.cemi.module.cg.batch.factory.CemiAwardBudgetFileBudgetTemplateTabRowBoFactory;
 import edu.cornell.kfs.cemi.module.cg.batch.service.CemiAwardBudgetFileExtractDataBuilder;
@@ -27,7 +27,8 @@ public class CemiAwardBudgetFileExtractDataBuilderDefaultImpl extends CemiOrmDat
     }
 
     @Override
-    public void writeAwardBudgetFileBudgetTemplateTabExtractDataToIntermediateStorage(final Iterator<Award> awards) {
+    public void writeAwardBudgetFileBudgetTemplateTabExtractDataToIntermediateStorage(
+            final Iterator<CemiAwardBudgetExtractAwardDataBo> awardExtractDataRows) {
         createAndStoreBudgetTemplateTabShellRow();
         LOG.info("writeAwardBudgetFileBudgetTemplateTabExtractDataToIntermediateStorage, Finished writing the "
                 + "Budget Template tab data row for the shell job.");

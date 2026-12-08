@@ -50,4 +50,11 @@
         <field-descriptor name="assignPlanAs" column="ASGN_PLAN_AS" jdbc-type="VARCHAR" />
     </class-descriptor>
 
+    <class-descriptor class="edu.cornell.kfs.cemi.module.cg.batch.businessobject.CemiAwardBudgetExtractAwardDataBo" table="CU_CEMI_AWD_BUDG_EXTR_AWD_T" schema="CEMI">
+        <field-descriptor name="awardId" column="AWD_ID" jdbc-type="VARCHAR" primarykey="true" index="true"/>
+        <field-descriptor name="awardExtractFileRunDate" column="AWD_EXTR_FILE_RUN_DATE" jdbc-type="VARCHAR" />
+        <field-descriptor name="awardReferenceId" column="AWD_REF_ID" jdbc-type="VARCHAR" />
+        <field-descriptor name="company" column="COMPANY" jdbc-type="VARCHAR" />
+    </class-descriptor>
+
 </descriptor-repository>
