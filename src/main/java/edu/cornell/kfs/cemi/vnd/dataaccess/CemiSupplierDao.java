@@ -20,6 +20,8 @@ public interface CemiSupplierDao {
 
     Map<String, String> getPaymentTermsMappings();
 
+    Map<String, String> getUnitOfMeasureMappings();
+
     List<CemiSupplierClassificationMappingBo> getSupplierClassificationMappings();
 
     boolean isB2BVendor(final Integer vendorHeaderGeneratedIdentifier, final Integer vendorDetailAssignedIdentifier);

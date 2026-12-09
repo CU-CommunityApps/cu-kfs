@@ -21,6 +21,7 @@ import org.kuali.kfs.core.api.datetime.DateTimeService;
 
 import edu.cornell.kfs.cemi.vnd.CemiSupplierConstants.CemiQuerySettingsIds;
 import edu.cornell.kfs.cemi.vnd.batch.businessobject.CemiSupplierClassificationMappingBo;
+import edu.cornell.kfs.cemi.module.purap.batch.translatetable.KfsToWorkdayUnitOfMeasureCsvTableColumns;
 import edu.cornell.kfs.cemi.vnd.batch.translatetable.KfsToWorkdayPaymentTermsCsvTableColumns;
 import edu.cornell.kfs.cemi.vnd.batch.translatetable.KfsToWorkdaySupplierClassificationsCsvTableColumns;
 import edu.cornell.kfs.cemi.vnd.dataaccess.CemiSupplierDao;
@@ -127,6 +128,26 @@ public class CemiSupplierDaoJdbcImpl extends CuSqlQueryPlatformAwareDaoBaseJdbc 
                 final String workdayPaymentTerms = resultSet.getString(
                         KfsToWorkdayPaymentTermsCsvTableColumns.WRKDY_PMT_TERM_REF_ID.name());
                 mappingEntries.add(Pair.of(paymentTermsCode, workdayPaymentTerms));
+            }
+            return mappingEntries.build().collect(Collectors.toUnmodifiableMap(Pair::getLeft, Pair::getRight));
+        });
+    }
+
+    @Override
+    public Map<String, String> getUnitOfMeasureMappings() {
+        final CuSqlQuery query = new CuSqlChunk()
+                .append("SELECT KFS_UOM_CD, WRKDY_UOM_REF_ID ")
+                .append("FROM CEMI.CU_CEMI_TRANS_KFS_WRKDY_UOM_T")
+                .toQuery();
+
+        return queryForResults(query, resultSet -> {
+            final Stream.Builder<Pair<String, String>> mappingEntries = Stream.builder();
+            while (resultSet.next()) {
+                final String uomCode = resultSet.getString(
+                        KfsToWorkdayUnitOfMeasureCsvTableColumns.KFS_UOM_CD.name());
+                final String workdayUomRefId = resultSet.getString(
+                        KfsToWorkdayUnitOfMeasureCsvTableColumns.WRKDY_UOM_REF_ID.name());
+                mappingEntries.add(Pair.of(uomCode, workdayUomRefId));
             }
             return mappingEntries.build().collect(Collectors.toUnmodifiableMap(Pair::getLeft, Pair::getRight));
         });

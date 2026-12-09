@@ -76,10 +76,11 @@ public class CemiPurchaseOrderExtractServiceImpl extends CemiDataExtractServiceB
             final String jobRunDateString = CemiUtils.generateBatchJobRunDateAsString(jobRunDate);
             final String supplierJobRunDateString = getSupplierJobRunDateString();
             final Map<String, String> paymentTermsMappings = getPaymentTermsMappings();
+            final Map<String, String> unitOfMeasureMappings = getUnitOfMeasureMappings();
             final CemiPurchaseOrderFileExtractDataBuilder dataBuilder = new CemiPurchaseOrderFileExtractDataBuilderDefaultImpl(
                     businessObjectService, jobRunDateString, personService, parameterService,
                     cemiPurchaseOrderExtractDao, dateTimeService, locationService, paymentTermsMappings,
-                    supplierJobRunDateString, shouldMaskCemiSensitiveData());
+                    unitOfMeasureMappings, supplierJobRunDateString, shouldMaskCemiSensitiveData());
             final Iterator<CemiPurchaseOrderDocumentLite> purchaseOrdersIterator = purchaseOrderDocuments.iterator();
             dataBuilder.writePurchaseOrderFileSubmitPurchaseOrderTabExtractDataToIntermediateStorage(purchaseOrdersIterator);
         }
@@ -99,6 +100,13 @@ public class CemiPurchaseOrderExtractServiceImpl extends CemiDataExtractServiceB
         Validate.validState(!paymentTermsMappings.isEmpty(),
                 "Vendor/Supplier Payment Terms Mappings should not have been empty; please verify import of mappings");
         return paymentTermsMappings;
+    }
+
+    private Map<String, String> getUnitOfMeasureMappings() {
+        final Map<String, String> unitOfMeasureMappings = cemiSupplierDao.getUnitOfMeasureMappings();
+        Validate.validState(!unitOfMeasureMappings.isEmpty(),
+                "Unit of Measure Mappings should not have been empty; please verify import of mappings");
+        return unitOfMeasureMappings;
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
