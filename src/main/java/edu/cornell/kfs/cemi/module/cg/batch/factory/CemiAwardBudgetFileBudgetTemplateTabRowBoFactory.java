@@ -1,20 +1,28 @@
 package edu.cornell.kfs.cemi.module.cg.batch.factory;
 
+import java.text.MessageFormat;
+
 import org.apache.commons.lang3.Validate;
 
+import edu.cornell.kfs.cemi.module.cg.CemiAwardBudgetConstants;
 import edu.cornell.kfs.cemi.module.cg.CemiAwardConstants;
+import edu.cornell.kfs.cemi.module.cg.batch.businessobject.CemiAwardBudgetExtractAwardDataBo;
 import edu.cornell.kfs.cemi.module.cg.batch.businessobject.CemiAwardBudgetFileBudgetTemplateTabRowBo;
 import edu.cornell.kfs.cemi.sys.CemiBaseConstants;
 
 public class CemiAwardBudgetFileBudgetTemplateTabRowBoFactory {
 
+    private CemiAwardBudgetExtractAwardDataBo awardExtractData;
     private String jobRunDateString;
     private boolean maskSensitiveData = true;
 
-    public CemiAwardBudgetFileBudgetTemplateTabRowBoFactory(final String jobRunDateString,
-            final boolean maskSensitiveData) {
+    public CemiAwardBudgetFileBudgetTemplateTabRowBoFactory(final CemiAwardBudgetExtractAwardDataBo awardExtractData,
+            final String jobRunDateString, final boolean maskSensitiveData) {
+        Validate.validState(awardExtractData != null,
+                "awardExtractData cannot be null for CemiAwardBudgetFileBudgetTemplateTabRowBoFactory.");
         Validate.validState(jobRunDateString != null,
                 "jobRunDateString cannot be null for CemiAwardBudgetFileBudgetTemplateTabRowBoFactory.");
+        this.awardExtractData = awardExtractData;
         this.jobRunDateString = jobRunDateString;
         this.maskSensitiveData = maskSensitiveData;
     }
@@ -28,14 +36,13 @@ public class CemiAwardBudgetFileBudgetTemplateTabRowBoFactory {
         //      attribute jobRunDateString
 
         //Format and assign data values for these attributes as defined by the Huron mapping template specification.
-        //TODO FIXME replace placeholder values with the actual Award ID data in the base data iteration of this extract.
-        budgetTemplateTabDataRow.setProposalNumberUsedForDataRow("{CGPRPSL_NBR}");
-        budgetTemplateTabDataRow.setSpreadsheetKey("ITH_{CGPRPSL_NBR}");
-        budgetTemplateTabDataRow.setPlanTemplateId("Template_ITH_{CGPRPSL_NBR}");
-        budgetTemplateTabDataRow.setCompany(CemiAwardConstants.COMPANY_CORNELL_UNIVERSITY_MAIN_CAMPUS);
+        budgetTemplateTabDataRow.setProposalNumberUsedForDataRow(awardExtractData.getAwardId());
+        budgetTemplateTabDataRow.setSpreadsheetKey(awardExtractData.getAwardReferenceId());
+        budgetTemplateTabDataRow.setPlanTemplateId(buildPlanTemplateIdForAward(awardExtractData.getAwardReferenceId()));
+        budgetTemplateTabDataRow.setCompany(awardExtractData.getCompany());
         budgetTemplateTabDataRow.setPlanStructure(CemiAwardConstants.AWARD);
         budgetTemplateTabDataRow.setEntryType(CemiAwardConstants.AWARD);
-        budgetTemplateTabDataRow.setBudgetSource("ITH_{CGPRPSL_NBR}");
+        budgetTemplateTabDataRow.setBudgetSource(awardExtractData.getAwardReferenceId());
         budgetTemplateTabDataRow.setDefaultReportingCurrency(CemiAwardConstants.CURRENCY_USD);
         budgetTemplateTabDataRow.setDefaultBalancedAmendmentReference(CemiAwardConstants.NO);
 
@@ -77,6 +84,10 @@ public class CemiAwardBudgetFileBudgetTemplateTabRowBoFactory {
         budgetTemplateTabDataRow.setAssignPlanAs(CemiBaseConstants.EMPTY_STRING);
 
         return budgetTemplateTabDataRow;
+    }
+
+    private String buildPlanTemplateIdForAward(final String awardReferenceId) {
+        return MessageFormat.format(CemiAwardBudgetConstants.PLAN_TEMPLATE_ID_FORMAT, awardReferenceId);
     }
 
 }
