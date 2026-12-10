@@ -103,7 +103,7 @@ public class CemiPurchaseOrderExtractServiceImpl extends CemiDataExtractServiceB
     }
 
     private Map<String, String> getUnitOfMeasureMappings() {
-        final Map<String, String> unitOfMeasureMappings = cemiSupplierDao.getUnitOfMeasureMappings();
+        final Map<String, String> unitOfMeasureMappings = cemiPurchaseOrderExtractDao.getUnitOfMeasureMappings();
         Validate.validState(!unitOfMeasureMappings.isEmpty(),
                 "Unit of Measure Mappings should not have been empty; please verify import of mappings");
         return unitOfMeasureMappings;

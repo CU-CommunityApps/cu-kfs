@@ -13,4 +13,6 @@ public interface CemiPurchaseOrderExtractDao {
 
     Map<Integer, String> getContractManagerEmployeeIdMappings();
 
+    Map<String, String> getUnitOfMeasureMappings();
+
 }

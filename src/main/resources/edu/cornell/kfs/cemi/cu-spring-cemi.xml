@@ -789,8 +789,8 @@
 
     <alias name="kfsContractManagerEmplIds" alias="PurchaseOrder_KfsContractManager-TranslateEmplId"/>
 
-    <bean id="kfsUnitOfMeasure" parent="kfsUnitOfMeasure-parentBean"/>
-    <bean id="kfsUnitOfMeasure-parentBean"
+    <bean id="cemiWorkdayUnitOfMeasure" parent="cemiWorkdayUnitOfMeasure-parentBean"/>
+    <bean id="cemiWorkdayUnitOfMeasure-parentBean"
           abstract="true"
           parent="cemiCsvBatchInputFileType"
           p:directoryPath="${staging.directory}/cemi/translatetable/purchaseOrder"
@@ -799,7 +799,7 @@
           p:hasHeaderRow="true"
           p:lastUpdateTimestampInTable="true"/>
 
-    <alias name="kfsUnitOfMeasure" alias="PurchaseOrder_KfsUnitOfMeasure-TranslateWorkdayUnitOfMeasure"/>
+    <alias name="cemiWorkdayUnitOfMeasure" alias="PurchaseOrder_KfsUnitOfMeasure-TranslateWorkdayUnitOfMeasure"/>
 
     <!-- Award -->
    

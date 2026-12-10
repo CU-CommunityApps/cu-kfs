@@ -10,6 +10,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import edu.cornell.kfs.cemi.module.purap.batch.translatetable.KfsContractManagerCodeToEmplIdCsvTableColumns;
+import edu.cornell.kfs.cemi.module.purap.batch.translatetable.KfsToWorkdayUnitOfMeasureCsvTableColumns;
 import edu.cornell.kfs.cemi.module.purap.dataaccess.CemiPurchaseOrderExtractDao;
 import edu.cornell.kfs.cemi.sys.CemiBaseConstants;
 import edu.cornell.kfs.sys.util.CuSqlChunk;
@@ -60,7 +61,7 @@ public class CemiPurchaseOrderExtractDaoJdbcImpl extends CuSqlQueryPlatformAware
         final CuSqlQuery query = new CuSqlChunk()
                 .append("SELECT CONTR_MGR_CD, EMPL_ID FROM CEMI.CU_CEMI_TRANS_KFS_CONTR_MGR_EMPL_ID_T")
                 .toQuery();
-        
+
         return queryForResults(query, resultSet -> {
             final Stream.Builder<Pair<Integer, String>> mappings = Stream.builder();
             while (resultSet.next()) {
@@ -71,6 +72,26 @@ public class CemiPurchaseOrderExtractDaoJdbcImpl extends CuSqlQueryPlatformAware
                 mappings.add(Pair.of(contractManagerCode, employeeId));
             }
             return mappings.build().collect(Collectors.toUnmodifiableMap(Pair::getLeft, Pair::getRight));
+        });
+    }
+
+    @Override
+    public Map<String, String> getUnitOfMeasureMappings() {
+        final CuSqlQuery query = new CuSqlChunk()
+                .append("SELECT KFS_UOM_CD, WRKDY_UOM_REF_ID ")
+                .append("FROM CEMI.CU_CEMI_TRANS_KFS_WRKDY_UOM_T")
+                .toQuery();
+
+        return queryForResults(query, resultSet -> {
+            final Stream.Builder<Pair<String, String>> mappingEntries = Stream.builder();
+            while (resultSet.next()) {
+                final String uomCode = resultSet.getString(
+                        KfsToWorkdayUnitOfMeasureCsvTableColumns.KFS_UOM_CD.name());
+                final String workdayUomRefId = resultSet.getString(
+                        KfsToWorkdayUnitOfMeasureCsvTableColumns.WRKDY_UOM_REF_ID.name());
+                mappingEntries.add(Pair.of(uomCode, workdayUomRefId));
+            }
+            return mappingEntries.build().collect(Collectors.toUnmodifiableMap(Pair::getLeft, Pair::getRight));
         });
     }
 
