@@ -36,7 +36,6 @@ public class CemiAwardBudgetFileBudgetTemplateTabRowBoFactory {
         //      attribute jobRunDateString
 
         //Format and assign data values for these attributes as defined by the Huron mapping template specification.
-        budgetTemplateTabDataRow.setProposalNumberUsedForDataRow(awardExtractData.getAwardId());
         budgetTemplateTabDataRow.setSpreadsheetKey(awardExtractData.getAwardReferenceId());
         budgetTemplateTabDataRow.setPlanTemplateId(buildPlanTemplateIdForAward(awardExtractData.getAwardReferenceId()));
         budgetTemplateTabDataRow.setCompany(awardExtractData.getCompany());
