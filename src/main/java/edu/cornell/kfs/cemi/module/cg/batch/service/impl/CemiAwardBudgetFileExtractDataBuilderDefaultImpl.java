@@ -29,14 +29,20 @@ public class CemiAwardBudgetFileExtractDataBuilderDefaultImpl extends CemiOrmDat
     @Override
     public void writeAwardBudgetFileBudgetTemplateTabExtractDataToIntermediateStorage(
             final Iterator<CemiAwardBudgetExtractAwardDataBo> awardExtractDataRows) {
-        createAndStoreBudgetTemplateTabShellRow();
-        LOG.info("writeAwardBudgetFileBudgetTemplateTabExtractDataToIntermediateStorage, Finished writing the "
-                + "Budget Template tab data row for the shell job.");
+        int numberOfRowsWritten = 0;
+        while (awardExtractDataRows.hasNext()) {
+            final CemiAwardBudgetExtractAwardDataBo awardExtractData = awardExtractDataRows.next();
+            createAndStoreBudgetTemplateTabRow(awardExtractData);
+            numberOfRowsWritten++;
+        }
+        LOG.info("writeAwardBudgetFileBudgetTemplateTabExtractDataToIntermediateStorage, Finished writing {} "
+                + "Budget Template tab data rows.", numberOfRowsWritten);
     }
 
-    private void createAndStoreBudgetTemplateTabShellRow() {
+    private void createAndStoreBudgetTemplateTabRow(final CemiAwardBudgetExtractAwardDataBo awardExtractData) {
         final CemiAwardBudgetFileBudgetTemplateTabRowBoFactory budgetTemplateTabRowBoFactory =
-                new CemiAwardBudgetFileBudgetTemplateTabRowBoFactory(jobRunDateString, maskSensitiveData);
+                new CemiAwardBudgetFileBudgetTemplateTabRowBoFactory(awardExtractData, jobRunDateString,
+                        maskSensitiveData);
         storeSheetRow(budgetTemplateTabRowBoFactory.createCemiAwardBudgetFileBudgetTemplateTabRowBo());
     }
 

@@ -4,7 +4,6 @@ import edu.cornell.kfs.cemi.sys.batch.businessobject.CemiIndexedBusinessObjectBa
 
 public class CemiAwardBudgetFileBudgetTemplateTabRowBo extends CemiIndexedBusinessObjectBase {
 
-    private String proposalNumberUsedForDataRow;
 
     private String spreadsheetKey;
     private String addOnly;
@@ -50,13 +49,6 @@ public class CemiAwardBudgetFileBudgetTemplateTabRowBo extends CemiIndexedBusine
     private String planCalculationType;
     private String assignPlanAs;
 
-    public String getProposalNumberUsedForDataRow() {
-        return proposalNumberUsedForDataRow;
-    }
-
-    public void setProposalNumberUsedForDataRow(String proposalNumberUsedForDataRow) {
-        this.proposalNumberUsedForDataRow = proposalNumberUsedForDataRow;
-    }
 
     public String getSpreadsheetKey() {
         return spreadsheetKey;
