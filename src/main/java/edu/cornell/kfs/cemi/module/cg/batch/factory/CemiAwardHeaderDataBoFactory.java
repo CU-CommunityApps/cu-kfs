@@ -144,7 +144,9 @@ public class CemiAwardHeaderDataBoFactory {
         final String sponsorFacilitiesAndAdministrationAmountString = convertKualiDecimalToString(sponsorFacilitiesAndAdministrationAmount);
         final String glCalculatedAuthorizedAmountString = convertKualiDecimalToString(glCalculatedAuthorizedAmount);
         final String awardExtendedAttributeAuthorizedAmountString = convertKualiDecimalToString(awardExtendedAttributeAuthorizedAmount);
-        final String authorizedAmountString = awardExtendedAttributeAuthorizedAmountString;
+        // Functional decision: Authorized Amount (column AR) is the GL calculated budget total (CB balance on IN/IC object types).
+        // CG_AWD_TX.BUDG_TOT_AMT is used only for the cross check below because Novelution does not record cents or prior segment carryforward.
+        final String authorizedAmountString = glCalculatedAuthorizedAmountString;
         crossCheckCalculatedIndirectDirectAuthorizedAmountsToExtendedAttribute(proposalNumber, sponsorDirectCostAmount,
                 sponsorFacilitiesAndAdministrationAmount, glCalculatedAuthorizedAmount, awardExtendedAttributeAuthorizedAmount,
                 glCalculatedAuthorizedAmountString, awardExtendedAttributeAuthorizedAmountString);
