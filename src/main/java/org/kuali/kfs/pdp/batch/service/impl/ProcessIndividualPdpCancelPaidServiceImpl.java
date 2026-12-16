@@ -179,9 +179,11 @@ public class ProcessIndividualPdpCancelPaidServiceImpl implements ProcessIndivid
         // until all Payment Details are processed should avoid that issue. It may also fix the OLEs, but if not, we
         // could add a call to refresh reference objects (the Payment Group is what needs to be refreshed) on the
         // Payment Detail before saving it.
-        if (allPaymentDetailsAreProcessed(paymentDetail.getPaymentGroup())) {
-            paymentGroupService.processPaidGroup(paymentDetail.getPaymentGroup(), processDate);
-        }
+        
+        //Batch fix: don't update payment Group. Remove change after processing amazon, group ID: 13752322
+//        if (allPaymentDetailsAreProcessed(paymentDetail.getPaymentGroup())) {
+//            paymentGroupService.processPaidGroup(paymentDetail.getPaymentGroup(), processDate);
+//        }
     }
 
     void handlePurchasingBatchPaids(
