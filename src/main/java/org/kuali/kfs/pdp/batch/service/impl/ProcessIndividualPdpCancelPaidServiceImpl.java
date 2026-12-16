@@ -180,6 +180,10 @@ public class ProcessIndividualPdpCancelPaidServiceImpl implements ProcessIndivid
         // could add a call to refresh reference objects (the Payment Group is what needs to be refreshed) on the
         // Payment Detail before saving it.
         
+        LOG.info(
+                "processPdpPaids() Payment group not updated: {}",
+                paymentDetail.getPaymentGroupId()
+        );
         //Batch fix: don't update payment Group. Remove change after processing amazon, group ID: 13752322
 //        if (allPaymentDetailsAreProcessed(paymentDetail.getPaymentGroup())) {
 //            paymentGroupService.processPaidGroup(paymentDetail.getPaymentGroup(), processDate);
