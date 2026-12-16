@@ -140,7 +140,7 @@ public class CemiRemitToSupplierFileExtractDataBuilderDefaultImpl extends CemiOr
                     supplier.getSupplierId(), SupplierExtractSheets.BANK_ACCOUNTS, supplier.getDefaultPaymentType());
         }
 
-        final Map<String, List<VendorAddress>> kfsVendorAddresses = getKfsVendorRemitAddressesWithEmails(supplier);
+        final Map<String, List<VendorAddress>> kfsVendorAddresses = getGroupedKfsVendorRemitAddresses(supplier);
         final Optional<CemiSupplierFileEmailsTabRowBo> supplierEmailsTab = getSupplierEmailsTabIfPresent(supplier);
         ensureExplicitDefaultRemitAddressIsListedFirstIfPresent(supplierAddresses, kfsVendorAddresses);
 
@@ -160,15 +160,12 @@ public class CemiRemitToSupplierFileExtractDataBuilderDefaultImpl extends CemiOr
         return remitIndexForSupplier - 1;
     }
 
-    private Map<String, List<VendorAddress>> getKfsVendorRemitAddressesWithEmails(
+    private Map<String, List<VendorAddress>> getGroupedKfsVendorRemitAddresses(
             final CemiSupplierFileSupplierTabRowBo supplier) {
         final Collection<VendorAddress> vendorRemitAddresses = getKfsVendorRemitAddresses(supplier);
         final Map<String, List<VendorAddress>> groupedVendorAddresses = new HashMap<>();
 
         for (final VendorAddress vendorRemitAddress : vendorRemitAddresses) {
-            if (StringUtils.isBlank(vendorRemitAddress.getVendorAddressEmailAddress())) {
-                continue;
-            }
             final String addressKey = CemiVendorUtils.generateAddressKey(vendorRemitAddress);
             final List<VendorAddress> subGroup = groupedVendorAddresses.computeIfAbsent(
                     addressKey, key -> new ArrayList<>());
@@ -250,7 +247,7 @@ public class CemiRemitToSupplierFileExtractDataBuilderDefaultImpl extends CemiOr
         final String addressKey = CemiVendorUtils.generateAddressKey(supplierAddress);
         final List<VendorAddress> addressGroup = groupedVendorAddresses.get(addressKey);
         if (addressGroup == null) {
-            LOG.debug("getEmailAddress, No email-bearing KFS Vendor Addresses found for Supplier Address: {}", addressKey);
+            LOG.debug("getEmailAddress, No matching KFS Vendor Addresses found for Supplier Address: {}", addressKey);
             return Optional.empty();
         }
 
