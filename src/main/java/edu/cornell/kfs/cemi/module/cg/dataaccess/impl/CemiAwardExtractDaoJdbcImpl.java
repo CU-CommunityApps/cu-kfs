@@ -94,7 +94,11 @@ public class CemiAwardExtractDaoJdbcImpl extends CuSqlQueryPlatformAwareDaoBaseJ
     public void queryAndStoreInScopeBusinessObjectKeysForDataExtract() {
         obtainKeysForAllInScopeAwards();
         obtainAssociatedAccountSubAccountsForAllInScopeAwards();
-        
+
+        // Obtain the value representing the award line amount (Available Balances current budget) for every
+        // account line and sub-account line of the in scope awards.
+        obtainAwardLineBudgetAmounts();
+
         // These three methods obtain the data from the Gl entry table and sum it at the database level
         // to obtain the value representing the sponsor direct cost amount
         obtainGeneralLedgerEntriesForDirectCostAmount(CemiAwardConstants.DIRECT_COST_NO_SUB_ACCOUNT_GL_ENTRIES_VIEW);
@@ -148,6 +152,26 @@ public class CemiAwardExtractDaoJdbcImpl extends CuSqlQueryPlatformAwareDaoBaseJ
     }
     
     
+    private void obtainAwardLineBudgetAmounts() {
+        LOG.info("obtainAwardLineBudgetAmounts was called.");
+        // Account lines use the account level ('-----') balance; sub-account lines use their own sub-account balance.
+        // Rows without a sub-account keep SUB_ACCT_LN_BUDG_AMT as NULL because no sub-account line is generated for them.
+        final CuSqlQuery query = new CuSqlChunk()
+                .append("UPDATE CEMI.CU_CEMI_AWD_EXTR_AWD_ACCT_SUBACCT_T T ")
+                .append("SET T.ACCT_LN_BUDG_AMT = NVL((SELECT V.LN_BUDG_AMT FROM CEMI.CU_CEMI_AWD_EXTR_LN_BUDG_V V ")
+                .append("WHERE V.FIN_COA_CD = T.FIN_COA_CD AND V.ACCOUNT_NBR = T.ACCOUNT_NBR ")
+                .append("AND V.SUB_ACCT_NBR = '-----'), 0), ")
+                .append("T.SUB_ACCT_LN_BUDG_AMT = CASE WHEN T.SUB_ACCT_NBR IS NULL THEN NULL ")
+                .append("ELSE NVL((SELECT V.LN_BUDG_AMT FROM CEMI.CU_CEMI_AWD_EXTR_LN_BUDG_V V ")
+                .append("WHERE V.FIN_COA_CD = T.FIN_COA_CD AND V.ACCOUNT_NBR = T.ACCOUNT_NBR ")
+                .append("AND V.SUB_ACCT_NBR = T.SUB_ACCT_NBR), 0) END")
+                .toQuery();
+
+        final int numRowsUpdated = executeUpdate(query);
+        LOG.info("obtainAwardLineBudgetAmounts, Updated line budget amounts on {} award account/sub-account rows.", numRowsUpdated);
+    }
+
+
     private void obtainGeneralLedgerEntriesForDirectCostAmount(String directCostViewToQuery) {
         LOG.info("obtainGeneralLedgerEntriesForDirectCostAmount was called for {}", directCostViewToQuery);
         final CuSqlQuery query = new CuSqlChunk()
