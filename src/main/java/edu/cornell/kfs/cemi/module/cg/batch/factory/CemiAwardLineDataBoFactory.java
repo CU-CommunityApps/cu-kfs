@@ -278,10 +278,14 @@ public class CemiAwardLineDataBoFactory {
         final KualiDecimal lineAmount = useSubAccount
                 ? accountSubAccountAttributes.getSubAccountLineBudgetAmount()
                 : accountSubAccountAttributes.getAccountLineBudgetAmount();
-        return ObjectUtils.isNotNull(lineAmount) ? lineAmount.toString() : KualiDecimal.ZERO.toString();
+        return convertNullToZeroString(lineAmount);
     }
 
     private String determineCostCenter(String awardOrgCode) {
         return StringUtils.isNotBlank(awardOrgCode) ? awardOrgCode : CemiBaseConstants.EMPTY_STRING;
+    }
+    
+    private String convertNullToZeroString(KualiDecimal lineAmount) {
+        return ObjectUtils.isNotNull(lineAmount) ? lineAmount.toString() : KualiDecimal.ZERO.toString();
     }
 }

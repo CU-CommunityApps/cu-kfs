@@ -11,6 +11,8 @@ public class CemiAwardLegacyAccountSubAccountDataBo extends PersistableBusinessO
     private String proposalNumber;
     private String chartOfAccountsCode;
     private String accountNumber;
+    // award line amount (Available Balances current budget, excluding object codes 4480 and 4340)
+    private KualiDecimal accountLineBudgetAmount;
     private String projectDirectorId;
     private boolean awdAccountActive;
     private boolean finalBilledIndicator;
@@ -27,9 +29,7 @@ public class CemiAwardLegacyAccountSubAccountDataBo extends PersistableBusinessO
     private String subAccountNumber;
     private String subAccountName;
     private boolean subAccountActive;
-
-    // award line amounts (Available Balances current budget, excluding object codes 4480 and 4340)
-    private KualiDecimal accountLineBudgetAmount;
+    // award line amount (Available Balances current budget, excluding object codes 4480 and 4340)
     private KualiDecimal subAccountLineBudgetAmount;
 
     public CemiAwardLegacyAccountSubAccountDataBo() {
