@@ -157,15 +157,14 @@ public class CemiAwardExtractDaoJdbcImpl extends CuSqlQueryPlatformAwareDaoBaseJ
         // Account lines use the account level ('-----') balance; sub-account lines use their own sub-account balance.
         // Rows without a sub-account keep SUB_ACCT_LN_BUDG_AMT as NULL because no sub-account line is generated for them.
         // The line amounts are calculated by view CU_CEMI_AWD_EXTR_ACCT_SUBACCT_BUDG_V; this copies them onto
-        // the matching award account/sub-account rows. Rows without a sub-account have a NULL SUB_ACCT_NBR,
-        // so NVL is used to match them.
+        // the matching award account/sub-account rows.
         final CuSqlQuery query = new CuSqlChunk()
         .append("MERGE INTO CEMI.CU_CEMI_AWD_EXTR_AWD_ACCT_SUBACCT_T T ")
                         .append("USING CEMI.CU_CEMI_AWD_EXTR_ACCT_SUBACCT_BUDG_V V ")
                         .append("ON (T.CGPRPSL_NBR = V.CGPRPSL_NBR ")
                         .append("AND T.FIN_COA_CD = V.FIN_COA_CD ")
                         .append("AND T.ACCOUNT_NBR = V.ACCOUNT_NBR ")
-                        .append("AND NVL(T.SUB_ACCT_NBR, '#') = NVL(V.SUB_ACCT_NBR, '#')) ")
+                        .append("     OR (T.SUB_ACCT_NBR IS NULL AND V.SUB_ACCT_NBR IS NULL))) ")
                         .append("WHEN MATCHED THEN UPDATE SET ")
                         .append("T.ACCT_LN_BUDG_AMT = V.ACCT_LN_BUDG_AMT, ")
                         .append("T.SUB_ACCT_LN_BUDG_AMT = V.SUB_ACCT_LN_BUDG_AMT")

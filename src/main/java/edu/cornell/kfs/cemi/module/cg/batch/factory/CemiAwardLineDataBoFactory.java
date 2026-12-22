@@ -152,7 +152,7 @@ public class CemiAwardLineDataBoFactory {
 //FIXME needed logic is acct control acct then set Y/N constant
         final String awardLineDataPrimaryGrantString = CemiBaseConstants.EMPTY_STRING;
         
-        // Available Balances current budget for the line, computed in SQL by CemiAwardExtractDaoJdbcImpl.obtainAwardLineBudgetAmounts.
+        // Available Balances current budget for the line
         final String awardLineDataAmountString = determineLineAmount(accountSubAccountAttributes, useSubAccount);
         
 //FIXME LATER, no translate table mapping for any of these attribute
