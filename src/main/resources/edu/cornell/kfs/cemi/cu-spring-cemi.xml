@@ -789,6 +789,18 @@
 
     <alias name="kfsContractManagerEmplIds" alias="PurchaseOrder_KfsContractManager-TranslateEmplId"/>
 
+    <bean id="cemiWorkdayUnitOfMeasure" parent="cemiWorkdayUnitOfMeasure-parentBean"/>
+    <bean id="cemiWorkdayUnitOfMeasure-parentBean"
+          abstract="true"
+          parent="cemiCsvBatchInputFileType"
+          p:directoryPath="${staging.directory}/cemi/translatetable/purchaseOrder"
+          p:legacyDataDestinationTableName="CU_CEMI_TRANS_KFS_WRKDY_UOM_T"
+          p:legacyDataDestinationTableColumnsEnum="edu.cornell.kfs.cemi.module.purap.batch.translatetable.KfsToWorkdayUnitOfMeasureCsvTableColumns"
+          p:hasHeaderRow="true"
+          p:lastUpdateTimestampInTable="true"/>
+
+    <alias name="cemiWorkdayUnitOfMeasure" alias="PurchaseOrder_KfsUnitOfMeasure-TranslateWorkdayUnitOfMeasure"/>
+
     <!-- Award -->
    
     <bean id="cemiAwardExtractDao" parent="cemiAwardExtractDao-parentBean"/>

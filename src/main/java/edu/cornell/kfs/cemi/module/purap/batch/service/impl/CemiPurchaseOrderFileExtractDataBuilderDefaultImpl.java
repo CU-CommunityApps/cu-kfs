@@ -22,7 +22,6 @@ import org.kuali.kfs.module.purap.PurapParameterConstants;
 import org.kuali.kfs.sys.service.LocationService;
 import org.kuali.kfs.sys.service.impl.KfsParameterConstants;
 
-import edu.cornell.kfs.cemi.module.purap.batch.CemiUnitOfMeasure;
 import edu.cornell.kfs.cemi.module.purap.batch.businessobject.CemiPurchaseOrderDocumentLite;
 import edu.cornell.kfs.cemi.module.purap.batch.businessobject.CemiPurchaseOrderFileSubmitPurchaseOrderTabRowBo;
 import edu.cornell.kfs.cemi.module.purap.batch.businessobject.CemiPurchaseOrderGoodsLineBo;
@@ -63,7 +62,7 @@ public class CemiPurchaseOrderFileExtractDataBuilderDefaultImpl extends CemiOrmD
             final PersonService personService, final ParameterService parameterService,
             final CemiPurchaseOrderExtractDao cemiPurchaseOrderExtractDao,
             final DateTimeService dateTimeService, final LocationService locationService,
-            final Map<String, String> paymentTermsMappings,
+            final Map<String, String> paymentTermsMappings, final Map<String, String> unitOfMeasureMappings,
             final String supplierJobRunDateString, final boolean maskSensitiveData) {
         super(businessObjectService, jobRunDateString, CemiPurchaseOrderFileSubmitPurchaseOrderTabRowBo.class);
         Validate.notNull(personService, "personService cannot be null");
@@ -72,6 +71,7 @@ public class CemiPurchaseOrderFileExtractDataBuilderDefaultImpl extends CemiOrmD
         Validate.notNull(dateTimeService, "dateTimeService cannot be null");
         Validate.notNull(locationService, "locationService cannot be null");
         Validate.notNull(paymentTermsMappings, "paymentTermsMappings cannot be null");
+        Validate.notNull(unitOfMeasureMappings, "unitOfMeasureMappings cannot be null");
         Validate.notBlank(supplierJobRunDateString, "supplierJobRunDateString cannot be blank");
         this.personService = personService;
         this.parameterService = parameterService;
@@ -79,7 +79,7 @@ public class CemiPurchaseOrderFileExtractDataBuilderDefaultImpl extends CemiOrmD
         this.dateTimeService = dateTimeService;
         this.locationService = locationService;
         this.contractManagerEmplIdMappings = cemiPurchaseOrderExtractDao.getContractManagerEmployeeIdMappings();
-        this.unitOfMeasureMappings = CemiUnitOfMeasure.toUnitOfMeasureMappings();
+        this.unitOfMeasureMappings = unitOfMeasureMappings;
         this.paymentTermsMappings = paymentTermsMappings;
         this.supplierJobRunDateString = supplierJobRunDateString;
         this.maskSensitiveData = maskSensitiveData;
