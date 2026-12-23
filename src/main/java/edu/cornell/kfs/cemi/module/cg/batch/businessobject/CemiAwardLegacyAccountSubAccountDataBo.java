@@ -1,6 +1,8 @@
 package edu.cornell.kfs.cemi.module.cg.batch.businessobject;
 
 import java.sql.Date;
+
+import org.kuali.kfs.core.api.util.type.KualiDecimal;
 import org.kuali.kfs.krad.bo.PersistableBusinessObjectBase;
 
 public class CemiAwardLegacyAccountSubAccountDataBo extends PersistableBusinessObjectBase {
@@ -9,6 +11,8 @@ public class CemiAwardLegacyAccountSubAccountDataBo extends PersistableBusinessO
     private String proposalNumber;
     private String chartOfAccountsCode;
     private String accountNumber;
+    // award line amount (Available Balances current budget, excluding object codes 4480 and 4340)
+    private KualiDecimal accountLineBudgetAmount;
     private String projectDirectorId;
     private boolean awdAccountActive;
     private boolean finalBilledIndicator;
@@ -25,7 +29,9 @@ public class CemiAwardLegacyAccountSubAccountDataBo extends PersistableBusinessO
     private String subAccountNumber;
     private String subAccountName;
     private boolean subAccountActive;
-    
+    // award line amount (Available Balances current budget, excluding object codes 4480 and 4340)
+    private KualiDecimal subAccountLineBudgetAmount;
+
     public CemiAwardLegacyAccountSubAccountDataBo() {
     }
     
@@ -188,6 +194,22 @@ public class CemiAwardLegacyAccountSubAccountDataBo extends PersistableBusinessO
 
     public void setSubAccountActive(boolean subAccountActive) {
         this.subAccountActive = subAccountActive;
+    }
+
+    public KualiDecimal getAccountLineBudgetAmount() {
+        return accountLineBudgetAmount;
+    }
+
+    public void setAccountLineBudgetAmount(KualiDecimal accountLineBudgetAmount) {
+        this.accountLineBudgetAmount = accountLineBudgetAmount;
+    }
+
+    public KualiDecimal getSubAccountLineBudgetAmount() {
+        return subAccountLineBudgetAmount;
+    }
+
+    public void setSubAccountLineBudgetAmount(KualiDecimal subAccountLineBudgetAmount) {
+        this.subAccountLineBudgetAmount = subAccountLineBudgetAmount;
     }
 
 }

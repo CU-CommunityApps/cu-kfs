@@ -7,6 +7,7 @@ import java.util.Map;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Validate;
 import org.kuali.kfs.core.api.datetime.DateTimeService;
+import org.kuali.kfs.core.api.util.type.KualiDecimal;
 import org.kuali.kfs.krad.util.ObjectUtils;
 import org.kuali.kfs.module.cg.businessobject.Award;
 
@@ -151,8 +152,8 @@ public class CemiAwardLineDataBoFactory {
 //FIXME needed logic is acct control acct then set Y/N constant
         final String awardLineDataPrimaryGrantString = CemiBaseConstants.EMPTY_STRING;
         
-//FIXME very complicated GL amount summation
-        final String awardLineDataAmountString = CemiBaseConstants.EMPTY_STRING;
+        // Available Balances current budget for the line
+        final String awardLineDataAmountString = determineLineAmount(accountSubAccountAttributes, useSubAccount);
         
 //FIXME LATER, no translate table mapping for any of these attribute
         final String awardLineDataRateAgreementString = CemiBaseConstants.EMPTY_STRING;
@@ -271,7 +272,20 @@ public class CemiAwardLineDataBoFactory {
         return accountSubAccountAttributes.isAccountAccountClosedIndicator() ? CemiAwardConstants.CLOSED : CemiAwardConstants.OPEN;
     }
     
+    // Account lines use the account level ('-----') current budget; sub-account lines use that sub-account's current budget.
+    private String determineLineAmount(final CemiAwardLegacyAccountSubAccountDataBo accountSubAccountAttributes,
+            final boolean useSubAccount) {
+        final KualiDecimal lineAmount = useSubAccount
+                ? accountSubAccountAttributes.getSubAccountLineBudgetAmount()
+                : accountSubAccountAttributes.getAccountLineBudgetAmount();
+        return convertNullToZeroString(lineAmount);
+    }
+
     private String determineCostCenter(String awardOrgCode) {
         return StringUtils.isNotBlank(awardOrgCode) ? awardOrgCode : CemiBaseConstants.EMPTY_STRING;
+    }
+    
+    private String convertNullToZeroString(KualiDecimal lineAmount) {
+        return ObjectUtils.isNotNull(lineAmount) ? lineAmount.toString() : KualiDecimal.ZERO.toString();
     }
 }
